@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stylish_bottom_bar/src/model/bar_items.dart';
 import 'package:stylish_bottom_bar/src/utils/enums.dart';
+import 'package:stylish_bottom_bar/src/utils/extension/color_ext.dart';
 import 'package:stylish_bottom_bar/src/widgets/icon_widget.dart';
 import 'package:stylish_bottom_bar/src/widgets/label_widget.dart';
 
@@ -88,31 +89,22 @@ class BubbleNavigationTile extends StatelessWidget {
                       right: Radius.circular(52),
                       left: Radius.circular(52),
                     ),
-                border: Border.all(
-                    width: isOutlined ? 1 : 0,
-                    color: item.borderColor,
-                    style: isOutlined ? BorderStyle.solid : BorderStyle.none),
-                color: isFilled
-                    ? item.backgroundColor?.withValues(alpha: opacity)
-                    : Colors.transparent,
+                border: Border.all(width: isOutlined ? 1 : 0, color: item.borderColor, style: isOutlined ? BorderStyle.solid : BorderStyle.none),
+                color: isFilled ? item.backgroundColor?.withValues(alpha: opacity) : Colors.transparent,
               ),
               child: barStyle == BubbleBarStyle.horizontal
                   ? Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
 
                       ///Add space around selected item
-                      mainAxisAlignment: selected
-                          ? MainAxisAlignment.spaceEvenly
-                          : MainAxisAlignment.center,
+                      mainAxisAlignment: selected ? MainAxisAlignment.spaceEvenly : MainAxisAlignment.center,
                       children: items(label),
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
 
                       ///Add space around selected item
-                      mainAxisAlignment: selected
-                          ? MainAxisAlignment.spaceEvenly
-                          : MainAxisAlignment.center,
+                      mainAxisAlignment: selected ? MainAxisAlignment.spaceEvenly : MainAxisAlignment.center,
                       children: items(label),
                     ),
             ),
@@ -140,8 +132,7 @@ class BubbleNavigationTile extends StatelessWidget {
           sizeCurve: Curves.fastOutSlowIn,
           firstCurve: Curves.fastOutSlowIn,
           secondCurve: Curves.fastOutSlowIn.flipped,
-          crossFadeState:
-              selected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+          crossFadeState: selected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
         ),
       ),
     ];
